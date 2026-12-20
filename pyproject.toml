@@ -1,0 +1,9 @@
+[project]
+name = "medilink-profile-validator"
+version = "0.1.0"
+description = "Structural validator for MediLink synthetic emergency-summary JSON"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.unittest]
+# Tests use Python's standard-library unittest module.
