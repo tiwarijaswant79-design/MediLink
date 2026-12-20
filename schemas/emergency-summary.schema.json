@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/medilink/schemas/emergency-summary.schema.json",
+  "title": "MediLink Emergency Summary",
+  "description": "Minimal emergency summary intended for an encrypted MediLink capsule. Example only; not a clinical record format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "issued_at",
+    "last_confirmed_at",
+    "subject",
+    "emergency_summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_confirmed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "display_name"
+      ],
+      "properties": {
+        "display_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "age_band": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "child",
+            "adult",
+            "older_adult",
+            null
+          ]
+        }
+      }
+    },
+    "emergency_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blood_group",
+        "allergies",
+        "critical_medications",
+        "conditions",
+        "emergency_contacts"
+      ],
+      "properties": {
+        "blood_group": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "verification",
+            "last_updated_at"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "A+",
+                "A-",
+                "B+",
+                "B-",
+                "AB+",
+                "AB-",
+                "O+",
+                "O-"
+              ]
+            },
+            "verification": {
+              "type": "string",
+              "enum": [
+                "patient_reported",
+                "clinician_verified",
+                "trusted_import",
+                "unknown"
+              ]
+            },
+            "last_updated_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "allergies": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/clinical_item"
+          }
+        },
+        "critical_medications": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/clinical_item"
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/clinical_item"
+          }
+        },
+        "emergency_contacts": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "contact_reference"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "contact_reference": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            }
+          }
+        }
+      }
+    },
+    "disclaimer": {
+      "type": "string",
+      "maxLength": 240
+    }
+  },
+  "$defs": {
+    "clinical_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "verification",
+        "last_updated_at"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "severity_or_priority": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 32
+        },
+        "verification": {
+          "type": "string",
+          "enum": [
+            "patient_reported",
+            "clinician_verified",
+            "trusted_import",
+            "unknown"
+          ]
+        },
+        "last_updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}
