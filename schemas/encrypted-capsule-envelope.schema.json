@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/medilink/schemas/encrypted-capsule-envelope.schema.json",
+  "title": "MediLink Encrypted Capsule Envelope",
+  "description": "Draft envelope structure. This schema does not implement or validate cryptographic operations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "cipher",
+    "key_id",
+    "nonce_b64",
+    "ciphertext_and_tag_b64",
+    "issued_at"
+  ],
+  "properties": {
+    "format_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "cipher": {
+      "type": "string",
+      "enum": [
+        "A256GCM"
+      ]
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96
+    },
+    "nonce_b64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "ciphertext_and_tag_b64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000
+    },
+    "wrapped_keys": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recipient_key_id",
+          "wrapped_key_b64"
+        ],
+        "properties": {
+          "recipient_key_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "wrapped_key_b64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        }
+      }
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "issuer_signature_b64": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1024
+    }
+  }
+}
