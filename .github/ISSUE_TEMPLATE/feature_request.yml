@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest an improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Project area
+      options:
+        - NFC / card format
+        - Encryption and key management
+        - Offline reader authorization
+        - Mobile application
+        - Profile and synchronization
+        - Privacy and consent
+        - Data schema / tooling
+    validations:
+      required: true
