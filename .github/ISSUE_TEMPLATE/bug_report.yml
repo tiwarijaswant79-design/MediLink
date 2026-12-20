@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - NFC card / NDEF
+        - Reader app
+        - Offline authorization
+        - Data schema / validator
+        - Audit and synchronization
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots
+      description: Use synthetic data only. Remove secrets and all patient information.
