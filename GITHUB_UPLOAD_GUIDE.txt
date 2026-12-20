@@ -1,0 +1,84 @@
+MEDILINK — GITHUB UPLOAD GUIDE
+==============================
+
+REPOSITORY NAME
+---------------
+medilink-offline-nfc-emergency-medical-profile
+
+GITHUB DESCRIPTION
+------------------
+Offline-first NFC medical identity and emergency information system with
+an encrypted emergency-summary concept, reader authorization, and
+privacy-aware data provenance.
+
+SUGGESTED TOPICS
+----------------
+medilink, nfc, digital-health, emergency-medical-info, offline-first,
+privacy-by-design, healthcare-technology, mobile-app, data-security, iot
+
+CREATE THE REPOSITORY
+---------------------
+1. Sign in to GitHub.
+2. Create a NEW repository with the name above.
+3. Choose Public only after reviewing contributor permissions and IP terms.
+4. Do NOT initialize it with a README, .gitignore, or license; these are included.
+5. Copy the repository URL.
+
+UPLOAD USING GIT
+----------------
+Extract MediLink_GitHub_Repository.zip.
+Open PowerShell / Terminal inside the extracted MediLink_GitHub_Repository folder.
+
+Run:
+
+git init
+git add .
+git commit -m "Initial commit: MediLink offline-first NFC health project"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/medilink-offline-nfc-emergency-medical-profile.git
+git push -u origin main
+
+Replace YOUR-USERNAME with your GitHub username.
+
+If origin already exists:
+git remote set-url origin https://github.com/YOUR-USERNAME/medilink-offline-nfc-emergency-medical-profile.git
+
+RUN THE INCLUDED CHECKS
+-----------------------
+Use Python 3.10+:
+
+python tools/validate_summary.py examples/synthetic-emergency-summary.json
+python -m unittest discover -s tests -v
+
+GITHUB ABOUT SECTION
+--------------------
+Description:
+Offline-first NFC medical identity and emergency information system.
+
+Topics:
+medilink, nfc, digital-health, emergency-medical-info, offline-first,
+privacy-by-design, healthcare-technology, mobile-app, data-security, iot
+
+BEFORE MAKING IT PUBLIC
+-----------------------
+[ ] Confirm project title and Jaswant's exact role.
+[ ] Add collaborators only after confirming names and permissions.
+[ ] Add real prototype photos using synthetic demo data.
+[ ] Add actual NFC tag model and measured NDEF capacity.
+[ ] Add the real mobile app / reader source when available.
+[ ] Add a tested cryptographic implementation only after security review.
+[ ] Confirm offline key provisioning, expiry, and revocation behavior.
+[ ] Ensure the card does not contain plaintext medical details.
+[ ] Verify provenance and freshness display behavior.
+[ ] Remove all real patient data, identifiers, credentials, and secrets.
+[ ] Review applicable privacy, clinical, and legal requirements.
+[ ] Do not claim official government, ABHA, ABDM, insurer, or hospital integration without an authorized working integration.
+[ ] Do not claim production readiness or medical certification without evidence.
+
+SCOPE NOTE
+----------
+This package contains documentation, data schemas, synthetic example data,
+and a structural JSON validator. It does not contain a production NFC
+reader app, cryptographic key service, encrypted-card writer, online health
+record integration, or clinical workflow. Those must be implemented and
+independently tested before real-world use.
