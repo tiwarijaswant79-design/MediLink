@@ -1,0 +1,53 @@
+MEDILINK — PUBLICATION CHECKLIST
+================================
+
+PRODUCT AND TEAM
+----------------
+[ ] Confirm project name and description.
+[ ] Confirm Jaswant Prakash Tiwari's exact project role.
+[ ] Add contributors only after confirming their preferred names, roles, and permission.
+[ ] Confirm any institution or mentor acknowledgement before publication.
+
+NFC AND OFFLINE DESIGN
+----------------------
+[ ] Select an NFC tag and verify usable NDEF capacity.
+[ ] Test supported Android / reader devices.
+[ ] Confirm encrypted payload is stored, not plaintext medical details.
+[ ] Define envelope versioning and malformed-payload behavior.
+[ ] Define offline reader enrollment and credential provisioning.
+[ ] Define credential lifetime and offline revocation limitations.
+[ ] Define card loss, replacement, suspension, and key rotation.
+
+DATA AND CLINICAL TRUST
+-----------------------
+[ ] Review the emergency field set with qualified stakeholders.
+[ ] Confirm each field's source and verification state.
+[ ] Show last-confirmed time and stale-data warnings.
+[ ] Do not present patient-reported values as clinician-verified.
+[ ] Confirm that the app does not diagnose or recommend treatment.
+
+SECURITY AND PRIVACY
+--------------------
+[ ] Obtain review of encryption, key management, and reader authorization.
+[ ] Do not use a universal shared decryption key.
+[ ] Test tampering, cloning, replay, and lost-reader scenarios.
+[ ] Define local audit storage and later sync.
+[ ] Complete privacy and data-retention review.
+[ ] Use synthetic data in public demos and repository examples.
+[ ] Remove all patient data, identifiers, tokens, and secrets.
+
+SOFTWARE AND EVIDENCE
+---------------------
+[ ] Add actual mobile app / reader source code when available.
+[ ] Add card writer / provisioning source when available.
+[ ] Add screenshots using synthetic data.
+[ ] Add supported-device matrix and measured tag capacity.
+[ ] Add offline-mode demonstration evidence.
+[ ] Add automated test results and known limitations.
+
+CLAIMS AND INTEROPERABILITY
+---------------------------
+[ ] Do not claim ABHA / ABDM / government integration unless authorized and working.
+[ ] Do not claim medical-device certification or clinical validation without evidence.
+[ ] Do not claim production readiness based only on a proof of concept.
+[ ] Explain that offline data can be stale and offline revocation is delayed.
