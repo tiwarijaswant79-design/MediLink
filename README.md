@@ -215,3 +215,5 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md). Contributions should document security
 ---
 
 **MediLink — the right emergency information, available when connectivity isn't.**
+
+Updates on 22nd DEC
